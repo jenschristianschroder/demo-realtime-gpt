@@ -118,6 +118,11 @@ Push to `main` or trigger the workflow manually. The GitHub Action will:
 5. Update Container Apps with the new image
 6. Run a health-check smoke test
 
+The SPA update deploys the commit-tagged image as a new Container Apps revision. If the app uses
+multiple-revision mode, verify the new revision is healthy and receiving the intended traffic, then
+deactivate the old SPA revisions in Azure; otherwise vulnerable revisions may remain active. The
+workflow's health check is only a warning, so confirm revision health independently before deactivation.
+
 ### Troubleshooting
 
 #### "Could not resolve Azure OpenAI resource ID from AZURE_OPENAI_ENDPOINT"
